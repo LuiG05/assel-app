@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796847904|5209616';
+const CACHE_VERSION = '1796850222|5353253';
 /** @type {string} */
 const CACHE_PREFIX = 'Assel-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
