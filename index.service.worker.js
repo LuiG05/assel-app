@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797928402|7506079';
+const CACHE_VERSION = '1797931546|7783587';
 /** @type {string} */
 const CACHE_PREFIX = 'Isop and the Sec-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
