@@ -147,6 +147,17 @@ class GodotProcessor extends AudioWorkletProcessor {
 	}
 
 	process(inputs, outputs, parameters) {
+		if (this.output !== null) {
+			const versatz = Date.now() / 1000 - currentTime;
+			if (this.mz === undefined) { this.mz = 0; this.mmin = versatz; this.mmax = versatz; }
+			this.mmin = Math.min(this.mmin, versatz);
+			this.mmax = Math.max(this.mmax, versatz);
+			if (++this.mz >= 375) {
+				const sprung = this.mmax - this.mmin;
+				if (sprung > 0.03 && versatz - this.mmin < sprung * 0.5) { this.port.postMessage({ 'cmd': 'stau', 'data': sprung }); }
+				this.mz = 0; this.mmin = versatz; this.mmax = versatz;
+			}
+		}
 		if (!this.running) {
 			return false; // Stop processing.
 		}
